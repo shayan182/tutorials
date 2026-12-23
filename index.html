@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آموزش شی‌گرایی در پایتون | جزوه کلاس ۹۰ دقیقه‌ای</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.1);
+      --amber: #f59e0b;
+      --code-bg: #0c0c0f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* نوار پیشرفت اسکرول */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #8b5cf6);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    /* هدر چسبان بالا */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* کانتینر اصلی */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* بخش معرفی بالای صفحه */
+    .hero {
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* بخش‌های درس */
+    section.chapter {
+      margin-bottom: 56px;
+      scroll-margin-top: 84px;
+    }
+
+    .chapter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .chapter-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chapter-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 2px 10px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .duration {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    p {
+      color: #d4d4d8;
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    code.inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #c4b5fd;
+      padding: 2px 7px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* کارت‌های دو ستونه */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* باکس نکته */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.96rem;
+      color: #e4e4e7;
+    }
+
+    /* باکس کد مدرن */
+    .code-wrapper {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      direction: ltr;
+    }
+
+    .code-lang {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      color: #ffffff;
+      border-color: #52525b;
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #e4e4e7;
+    }
+
+    .kw { color: #c084fc; }
+    .cls { color: #fbbf24; }
+    .fn { color: #60a5fa; }
+    .str { color: #34d399; }
+    .num { color: #fb923c; }
+    .cm { color: #71717a; font-style: italic; }
+
+    /* باکس خروجی */
+    .output {
+      direction: ltr;
+      text-align: left;
+      background: #071410;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #6ee7b7;
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+
+    .output-label {
+      font-size: 0.72rem;
+      color: #10b981;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* بخش تمرین نهایی */
+    .exercise-box {
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, var(--surface) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .exercise-box ul {
+      padding-right: 22px;
+      margin: 14px 0 20px;
+      color: #e4e4e7;
+    }
+
+    .exercise-box li {
+      margin-bottom: 10px;
+    }
+
+    .bonus-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .bonus-box h4 {
+      color: var(--amber);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.85rem; }
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>پایتون: برنامه‌نویسی شی‌گرا (OOP)</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#intro">مفهوم</a>
+        <a href="#first-class">کلاس و شیء</a>
+        <a href="#init">ویژگی‌ها</a>
+        <a href="#self">مفهوم self</a>
+        <a href="#methods">متدها</a>
+        <a href="#inheritance">ارث‌بری</a>
+        <a href="#exercise">تمرین نهایی</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- هدر اصلی -->
+    <div class="hero">
+      <div class="meta-tags">
+        <span class="tag accent">سطح مقدماتی</span>
+        <span class="tag">مدت کلاس: ۹۰ دقیقه</span>
+        <span class="tag">زبان: Python 3</span>
+      </div>
+      <h1>ساخت دنیای ربات‌ها با شی‌گرایی در پایتون</h1>
+      <p>
+        در این جلسه یاد می‌گیریم چطور مثل برنامه‌نویس‌های بازی‌های کامپیوتری، به جای نوشتن کدهای پراکنده، برای هر شخصیت یا ربات یک <strong>نقشه منظم</strong> بسازیم و به آن ویژگی و توانایی بدهیم.
+      </p>
+    </div>
+
+    <!-- بخش ۱ -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">01</span>
+          <h2>شی‌گرایی (OOP) چیست؟</h2>
+        </div>
+        <span class="duration">۱۰ دقیقه</span>
+      </div>
+      <p>
+        وقتی یک بسته لگو می‌خری، دو چیز در اختیار داری: یک <strong>دفترچه نقشه</strong> و یک <strong>ربات واقعی</strong> که از روی آن نقشه می‌سازی. در پایتون دقیقاً همین منطق وجود دارد:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>کلاس (Class) = نقشه ساخت</h3>
+          <p>یک الگو یا نقشه است که مشخص می‌کند ربات ما چه ویژگی‌هایی دارد و چه کارهایی بلد است انجام دهد. خود نقشه، ربات واقعی نیست.</p>
+        </div>
+        <div class="card">
+          <h3>شیء (Object) = ربات واقعی</h3>
+          <p>نمونه‌ای است که از روی کلاس ساخته می‌شود. از روی یک نقشه می‌توانیم صدها ربات مختلف با اسم‌ها و رنگ‌های متفاوت بسازیم.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>نکته کلیدی:</strong> در بازی‌هایی مثل Minecraft یا Roblox، هر بازیکن، هر درخت و هر حیوان یک <strong>شیء (Object)</strong> است که از روی یک <strong>کلاس (Class)</strong> ساخته شده است.
+      </div>
+    </section>
+
+    <!-- بخش ۲ -->
+    <section class="chapter" id="first-class">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">02</span>
+          <h2>ساخت اولین کلاس و شیء</h2>
+        </div>
+        <span class="duration">۱۰ دقیقه</span>
+      </div>
+      <p>
+        برای تعریف یک نقشه جدید در پایتون از کلمه کلیدی <code class="inline">class</code> استفاده می‌کنیم. معمولاً حرف اول اسم کلاس را بزرگ می‌نویسیم (مثلاً <code class="inline">Robot</code>).
+      </p>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span class="code-lang">Python</span>
+          <button class="copy-btn" onclick="copyCode(this)">کپی کد</button>
+        </div>
+        <pre><span class="cm"># تعریف نقشه ربات (Class)</span>
+<span class="kw">class</span> <span class="cls">Robot</span>:
+    <span class="kw">pass</span>
+
+<span class="cm"># ساخت دو ربات واقعی از روی نقشه (Objects)</span>
+r1 = <span class="cls">Robot</span>()
+r2 = <span class="cls">Robot</span>()
+
+<span class="fn">print</span>(r1)
+<span class="fn">print</span>(r2)</pre>
+      </div>
+      <p>
+        الان دو ربات مستقل به نام‌های <code class="inline">r1</code> و <code class="inline">r2</code> داریم، اما هنوز هیچ ویژگی یا توانایی ندارند. در مرحله بعد به آن‌ها مشخصات می‌دهیم.
+      </p>
+    </section>
+
+    <!-- بخش ۳ -->
+    <section class="chapter" id="init">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">03</span>
+          <h2>ویژگی‌ها (Attributes) و سازنده <code class="inline">__init__</code></h2>
+        </div>
+        <span class="duration">۱۵ دقیقه</span>
+      </div>
+      <p>
+        هر ربات باید هنگام ساخته شدن، <strong>اسم</strong>، <strong>رنگ</strong> و <strong>مقدار باتری</strong> داشته باشد. تابع ویژه <code class="inline">__init__</code> دقیقاً در لحظه ساخت شیء به صورت خودکار اجرا می‌شود.
+      </p>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span class="code-lang">Python</span>
+          <button class="copy-btn" onclick="copyCode(this)">کپی کد</button>
+        </div>
+        <pre><span class="kw">class</span> <span class="cls">Robot</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, color):
+        self.name = name       <span class="cm"># اسم ربات</span>
+        self.color = color     <span class="cm"># رنگ ربات</span>
+        self.battery = <span class="num">100</span>     <span class="cm"># مقدار اولیه باتری</span>
+
+robo1 = <span class="cls">Robot</span>(<span class="str">"بامبل‌بی"</span>, <span class="str">"زرد"</span>)
+robo2 = <span class="cls">Robot</span>(<span class="str">"وال‌ای"</span>, <span class="str">"نارنجی"</span>)
+
+<span class="fn">print</span>(robo1.name, <span class="str">"-"</span>, robo1.color)
+<span class="fn">print</span>(robo2.name, <span class="str">"- باتری:"</span>, robo2.battery)</pre>
+      </div>
+      <div class="output">
+        <span class="output-label">Output</span>
+        بامبل‌بی - زرد<br>
+        وال‌ای - باتری: 100
+      </div>
+    </section>
+
+    <!-- بخش ۴ -->
+    <section class="chapter" id="self">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">04</span>
+          <h2>کلمه <code class="inline">self</code> به چه معناست؟</h2>
+        </div>
+        <span class="duration">۱۰ دقیقه</span>
+      </div>
+      <p>
+        کلمه <code class="inline">self</code> یعنی <strong>«خودِ همین ربات»</strong>. چون از روی یک کلاس ممکن است ده‌ها ربات ساخته شود، وقتی می‌نویسیم <code class="inline">self.name</code>، هر ربات متوجه می‌شود منظور اسمِ خودش است، نه ربات دیگر.
+      </p>
+      <div class="callout">
+        <strong>مثال:</strong> وقتی در یک بازی دکمه پرش را می‌زنی، فقط شخصیتِ خودت می‌پرد، نه همه بازیکن‌های داخل نقشه. <code class="inline">self</code> دقیقاً همین تفکیک را انجام می‌دهد.
+      </div>
+    </section>
+
+    <!-- بخش ۵ -->
+    <section class="chapter" id="methods">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">05</span>
+          <h2>متدها (Methods): کارهایی که ربات انجام می‌دهد</h2>
+        </div>
+        <span class="duration">۱۵ دقیقه</span>
+      </div>
+      <p>
+        ویژگی‌ها می‌گویند ربات <strong>چیست</strong> (اسم، رنگ، باتری). متدها (توابعی که داخل کلاس نوشته می‌شوند) مشخص می‌کنند ربات <strong>چه کارهایی بلد است</strong> (سلام کردن، بازی کردن، شارژ شدن).
+      </p>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span class="code-lang">Python</span>
+          <button class="copy-btn" onclick="copyCode(this)">کپی کد</button>
+        </div>
+        <pre><span class="kw">class</span> <span class="cls">Robot</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        self.name = name
+        self.battery = <span class="num">100</span>
+
+    <span class="kw">def</span> <span class="fn">say_hi</span>(self):
+        <span class="fn">print</span>(<span class="str">f"سلام! من {self.name} هستم."</span>)
+
+    <span class="kw">def</span> <span class="fn">play</span>(self):
+        self.battery -= <span class="num">20</span>
+        <span class="fn">print</span>(<span class="str">f"{self.name} بازی کرد. باتری باقی‌مانده: {self.battery}"</span>)
+
+    <span class="kw">def</span> <span class="fn">charge</span>(self):
+        self.battery = <span class="num">100</span>
+        <span class="fn">print</span>(<span class="str">f"{self.name} به صورت کامل شارژ شد."</span>)
+
+r = <span class="cls">Robot</span>(<span class="str">"مکس"</span>)
+r.say_hi()
+r.play()
+r.charge()</pre>
+      </div>
+      <div class="output">
+        <span class="output-label">Output</span>
+        سلام! من مکس هستم.<br>
+        مکس بازی کرد. باتری باقی‌مانده: 80<br>
+        مکس به صورت کامل شارژ شد.
+      </div>
+    </section>
+
+    <!-- بخش ۶ -->
+    <section class="chapter" id="inheritance">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">06</span>
+          <h2>ارث‌بری (Inheritance): ساخت ربات پیشرفته</h2>
+        </div>
+        <span class="duration">۱۰ دقیقه</span>
+      </div>
+      <p>
+        اگر بخواهیم یک <strong>ربات پرنده</strong> بسازیم که تمام کارهای ربات معمولی را بلد باشد و علاوه بر آن پرواز هم بکند، نیازی به بازنویسی کدهای قبلی نیست. کافی است از کلاس <code class="inline">Robot</code> ارث ببریم:
+      </p>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span class="code-lang">Python</span>
+          <button class="copy-btn" onclick="copyCode(this)">کپی کد</button>
+        </div>
+        <pre><span class="kw">class</span> <span class="cls">FlyingRobot</span>(<span class="cls">Robot</span>):
+    <span class="kw">def</span> <span class="fn">fly</span>(self):
+        <span class="fn">print</span>(<span class="str">f"{self.name} به آسمان پرواز کرد!"</span>)
+
+super_bot = <span class="cls">FlyingRobot</span>(<span class="str">"آیرون‌من"</span>)
+super_bot.say_hi()   <span class="cm"># به ارث رسیده از کلاس Robot</span>
+super_bot.fly()      <span class="cm"># توانایی جدید خودش</span></pre>
+      </div>
+      <div class="output">
+        <span class="output-label">Output</span>
+        سلام! من آیرون‌من هستم.<br>
+        آیرون‌من به آسمان پرواز کرد!
+      </div>
+    </section>
+
+    <!-- بخش ۷: تمرین نهایی -->
+    <section class="chapter" id="exercise">
+      <div class="chapter-header">
+        <div class="chapter-title">
+          <span class="chapter-num">07</span>
+          <h2>تمرین نهایی: ساخت حیوان خانگی دیجیتال</h2>
+        </div>
+        <span class="duration">۲۰ دقیقه</span>
+      </div>
+
+      <div class="exercise-box">
+        <p>
+          با استفاده از تمام مفاهیمی که یاد گرفتی، یک کلاس به نام <code class="inline">Pet</code> بساز و حیوان خانگی خودت را برنامه‌نویسی کن:
+        </p>
+        <ul>
+          <li><strong>ویژگی‌ها (<code class="inline">__init__</code>):</strong> شامل <code class="inline">name</code> (اسم)، <code class="inline">animal_type</code> (مثلاً گربه یا سگ) و <code class="inline">energy</code> که مقدار اولیه‌اش <strong>50</strong> باشد.</li>
+          <li><strong>متد <code class="inline">eat()</code>:</strong> وقتی صدا زده می‌شود، انرژی را <strong>۲۰ واحد زیاد</strong> کند و یک پیام چاپ کند.</li>
+          <li><strong>متد <code class="inline">play()</code>:</strong> وقتی صدا زده می‌شود، انرژی را <strong>۱۰ واحد کم</strong> کند و مقدار انرژی جدید را نمایش دهد.</li>
+          <li><strong>اجرا:</strong> یک شیء از روی کلاس بساز، با آن بازی کن و به آن غذا بده.</li>
+        </ul>
+
+        <div class="bonus-box">
+          <h4>چالش امتیازی</h4>
+          <p style="margin-bottom: 8px;">۱. در متد <code class="inline">play()</code> با یک شرط <code class="inline">if</code> بررسی کن اگر انرژی کمتر از ۱۰ بود، بازی نکند و پیام دهد: <em>«خسته‌ام! اول بهم غذا بده.»</em></p>
+          <p style="margin-bottom: 0;">۲. یک کلاس جدید به نام <code class="inline">MagicPet(Pet)</code> بساز که از <code class="inline">Pet</code> ارث ببرد و یک متد جدید به نام <code class="inline">do_magic()</code> داشته باشد.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      جزوه آموزشی برنامه‌نویسی شی‌گرا در پایتون • زمان‌بندی شده برای کلاس ۹۰ دقیقه‌ای
+    </footer>
+
+  </main>
+
+  <script>
+    // نوار پیشرفت اسکرول
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = percent + '%';
+    });
+
+    // دکمه کپی کد
+    function copyCode(button) {
+      const code = button.closest('.code-wrapper').querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = button.textContent;
+        button.textContent = 'کپی شد ✓';
+        button.style.color = '#34d399';
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.color = '';
+        }, 1600);
+      });
+    }
+  </script>
+
+</body>
+</html>
